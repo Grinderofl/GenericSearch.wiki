@@ -9,46 +9,46 @@ GenericSearch comes with this functionality out of the box and adds an action fi
 The POST-to-GET redirection respects the `DefaultValueAttribute` on the children of `ISearch` type properties, as well as on any top-level value type properties.
 
 ## Example
-  **Request Model**
-  ```c#
-        public class Query : IRequest<Model>
-        {
-            public CustomerFreeTextSearch FreeText { get; set; }
-            public TextSearch CompanyName { get; set; }
-            public TextSearch ContactName { get; set; }
-            public TextSearch City { get; set; }
-            public TextSearch PostalCode { get; set; }
-            public MultipleTextOptionSearch Country { get; set; }
+**Request Model**
+```c#
+public class Query : IRequest<Model>
+{
+public CustomerFreeTextSearch FreeText { get; set; }
+public TextSearch CompanyName { get; set; }
+public TextSearch ContactName { get; set; }
+public TextSearch City { get; set; }
+public TextSearch PostalCode { get; set; }
+public MultipleTextOptionSearch Country { get; set; }
 
-            [DefaultValue(nameof(Projection.ContactName))]
-            public string Ordx { get; set; }
-            public Direction Ordd { get; set; }
+[DefaultValue(nameof(Projection.ContactName))]
+public string Ordx { get; set; }
+public Direction Ordd { get; set; }
 
-            public int Page { get; set; }
-            public int Rows { get; set; }
-        }
-  ```
-  **Headers**
-  ```
-  [POST] https://localhost:5001/customers
-  content-type: application/x-www-form-urlencoded
-  ```
-  **Body**
-  ```
-  FreeText.Term: 
-  CompanyName.Is: 0
-  CompanyName.Term: alf
-  ContactName.Is: 1
-  ContactName.Term: 
-  City.Is: 1
-  City.Term: 
-  PostalCode.Is: 1
-  PostalCode.Term: 
-  Ordd: 0
-  Ordx: 
-  ```
-  **Redirect result**
-  `/customers?companyname.term=alf&companyname.is=0`
+public int Page { get; set; }
+public int Rows { get; set; }
+}
+```
+**Headers**
+```
+[POST] https://localhost:5001/customers
+content-type: application/x-www-form-urlencoded
+```
+**Body**
+```
+FreeText.Term: 
+CompanyName.Is: 0
+CompanyName.Term: alf
+ContactName.Is: 1
+ContactName.Term: 
+City.Is: 1
+City.Term: 
+PostalCode.Is: 1
+PostalCode.Term: 
+Ordd: 0
+Ordx: 
+```
+**Redirect result**
+`/customers?companyname.term=alf&companyname.is=0`
 
 To explain what's happening in the backscene, lets first look at the `Body` section.
 
