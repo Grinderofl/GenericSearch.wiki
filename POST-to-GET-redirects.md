@@ -13,19 +13,19 @@ The POST-to-GET redirection respects the `DefaultValueAttribute` on the children
 ```c#
 public class Query : IRequest<Model>
 {
-public CustomerFreeTextSearch FreeText { get; set; }
-public TextSearch CompanyName { get; set; }
-public TextSearch ContactName { get; set; }
-public TextSearch City { get; set; }
-public TextSearch PostalCode { get; set; }
-public MultipleTextOptionSearch Country { get; set; }
+  public CustomerFreeTextSearch FreeText { get; set; }
+  public TextSearch CompanyName { get; set; }
+  public TextSearch ContactName { get; set; }
+  public TextSearch City { get; set; }
+  public TextSearch PostalCode { get; set; }
+  public MultipleTextOptionSearch Country { get; set; }
 
-[DefaultValue(nameof(Projection.ContactName))]
-public string Ordx { get; set; }
-public Direction Ordd { get; set; }
+  [DefaultValue(nameof(Projection.ContactName))]
+  public string Ordx { get; set; }
+  public Direction Ordd { get; set; }
 
-public int Page { get; set; }
-public int Rows { get; set; }
+  public int Page { get; set; }
+  public int Rows { get; set; }
 }
 ```
 **Headers**
