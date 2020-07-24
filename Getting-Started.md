@@ -1,13 +1,23 @@
-# Registering GenericSearch services
+## Registering GenericSearch services
 
-## 1. Recommended method
-```c#
-services.AddDefaultGenericSearch(typeof(Startup).Assembly);
-```
-Adds all GenericSearch services and registers `ListProfile` types from the provided assemblies. The following services will be added:
-
+### Recommended method
+Registers the following services:
+* Required services
 * Activators for built-in Search types
 * Model Binder
 * POST-Redirect-GET Action Filter
 * Transfer Values Action Filter
+* `ListProfile` types from provided assemblies
+```c#
+services.AddDefaultGenericSearch(typeof(Startup).Assembly);
+```
 
+### Pick-and-choose
+Registers only the required services, registers `ListProfile` types from provided assemblies, and lets you manually add optional services.
+
+```c#
+var builder = services.AddGenericSearch(typeof(Startup).Assembly);
+builder.AddDefaultActivators(); // Registers Activators for built-in Search types
+builder.AddModelBinder(); // Adds the GenericSearch Model Binder to MVC pipeline
+builder.AddActionFilters(); // Adds POST-Redirect-GET and Transfer Values Action Filters
+```
