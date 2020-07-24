@@ -3,6 +3,7 @@
 There are a few methods to register required services and optional features with the application services.
 
 **Recommended method**
+
 Registers the following services:
 * Required services
 * Activators for built-in Search types
@@ -15,6 +16,7 @@ services.AddDefaultGenericSearch(typeof(Startup).Assembly);
 ```
 
 **Pick-and-choose**
+
 Registers only the required services, registers `ListProfile` types from provided assemblies, and lets you manually add optional services.
 
 ```c#
