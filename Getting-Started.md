@@ -19,5 +19,6 @@ Registers only the required services, registers `ListProfile` types from provide
 var builder = services.AddGenericSearch(typeof(Startup).Assembly);
 builder.AddDefaultActivators(); // Registers Activators for built-in Search types
 builder.AddModelBinder(); // Adds the GenericSearch Model Binder to MVC pipeline
-builder.AddActionFilters(); // Adds POST-Redirect-GET and Transfer Values Action Filters
+builder.AddTransferValuesActionFilter(); // Adds Transfer Values Action Filter
+builder.AddPostRedirectGetActionFilter(); // Adds POST-Redirect-GET Action Filter
 ```
