@@ -1,6 +1,6 @@
 ## Description
 
-GenericSearch is a new library for ASP.NET Core to simplify adding **filtering**, **sorting**, and **pagination** functionality with minimal strongly-typed yet easily extensible boilerplate code. It follows the convention over configuration paradigm while still being extensible enough to support more complex scenarios, and is especially useful for projects which feature a large number of list views such as admin interfaces.
+GenericSearch is a new library for ASP.NET Core to simplify adding **filtering**, **sorting**, and **pagination** functionality with minimal, strongly-typed, and easily extensible boilerplate code. It follows the convention over configuration paradigm while still being extensible enough to support more complex scenarios, and is especially useful for projects which feature a large number of list views such as admin interfaces.
 
 > * Are your search boxes and facets a spaghetti of *if's*, *switches*, complex LINQ building? 
 > * Do you dread having to add pagination and sorting on top of that?
